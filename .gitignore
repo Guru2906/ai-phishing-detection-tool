@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+backend/models/*.joblib
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+Thumbs.db
+.env
+

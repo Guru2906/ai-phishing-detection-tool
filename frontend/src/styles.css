@@ -1,0 +1,259 @@
+:root {
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  color: #f5f7fb;
+  background:
+    radial-gradient(circle at top left, rgba(20, 184, 166, 0.22), transparent 32%),
+    radial-gradient(circle at 85% 20%, rgba(251, 146, 60, 0.2), transparent 28%),
+    linear-gradient(135deg, #07111f 0%, #10253f 50%, #07111f 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 64px 0;
+}
+
+.panel {
+  background: rgba(7, 17, 31, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 24px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+}
+
+.panel + .panel,
+.demo-row {
+  margin-top: 20px;
+}
+
+.panel:first-child {
+  padding: 32px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  color: #7dd3fc;
+  margin: 0 0 12px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4vw, 4.4rem);
+  line-height: 0.98;
+  max-width: 10ch;
+  margin-bottom: 14px;
+}
+
+.intro {
+  max-width: 58ch;
+  color: #d5deed;
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+
+.scan-row {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 14px;
+}
+
+.url-input {
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+}
+
+.scan-button,
+.demo-chip {
+  border: none;
+  cursor: pointer;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.scan-button {
+  border-radius: 18px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  color: #03141b;
+  font-weight: 700;
+}
+
+.scan-button:hover,
+.demo-chip:hover {
+  transform: translateY(-1px);
+}
+
+.scan-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.demo-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.demo-chip {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #d9e5f5;
+}
+
+.muted-panel,
+.error-panel,
+.result-panel {
+  padding: 28px 32px;
+}
+
+.muted-panel {
+  color: #c7d3e4;
+}
+
+.error-panel {
+  border-color: rgba(248, 113, 113, 0.34);
+  color: #fecaca;
+}
+
+.result-panel.safe {
+  border-color: rgba(45, 212, 191, 0.28);
+}
+
+.result-panel.danger {
+  border-color: rgba(251, 146, 60, 0.34);
+}
+
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.score-chip {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.stats-grid,
+.feature-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 22px 0;
+}
+
+.feature-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-top: 22px;
+}
+
+.stats-grid article,
+.feature-grid article {
+  padding: 14px 16px;
+  background: rgba(148, 163, 184, 0.09);
+  border-radius: 16px;
+}
+
+.stats-grid span,
+.feature-grid span {
+  display: block;
+  color: #c6d0e2;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+}
+
+.stats-grid strong,
+.feature-grid strong {
+  font-size: 1.05rem;
+}
+
+.scanned-url {
+  color: #93c5fd;
+  word-break: break-all;
+}
+
+.backdrop {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(60px);
+  opacity: 0.45;
+}
+
+.backdrop-one {
+  width: 280px;
+  height: 280px;
+  background: #0ea5e9;
+  top: -40px;
+  right: -40px;
+}
+
+.backdrop-two {
+  width: 240px;
+  height: 240px;
+  background: #f97316;
+  bottom: 20px;
+  left: -40px;
+}
+
+@media (max-width: 720px) {
+  .content {
+    padding: 28px 0;
+  }
+
+  .panel:first-child,
+  .muted-panel,
+  .error-panel,
+  .result-panel {
+    padding: 22px;
+  }
+
+  .scan-row,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    max-width: none;
+  }
+}
+
